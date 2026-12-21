@@ -46,3 +46,8 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /demo128-atlantis-pagina
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/produccion-visual-inmobiliaria/*.mp4
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/produccion-visual-inmobiliaria/og.jpg
+  Cache-Control: public, max-age=2592000
