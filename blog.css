@@ -341,3 +341,10 @@
   .blog-page .lp-section{padding-block:72px}
 }
 @media(prefers-reduced-motion:reduce){.post-progress{display:none}}
+
+/* Figuras dentro del cuerpo del artículo */
+.post__body .post__fig{margin:2rem 0}
+.post__body .post__fig img{display:block;width:100%;height:auto;border-radius:14px}
+.post__body .post__fig figcaption{margin:10px 2px 0;color:var(--text-2);font-size:.78rem;line-height:1.5;text-align:right}
+.post__body h3{margin-top:1.6em}
+.post__body .post__formula{margin:1.4rem 0;padding:14px 18px;border-left:3px solid var(--terra);background:rgba(0,0,0,.035);border-radius:0 10px 10px 0}
