@@ -794,6 +794,14 @@ footer{text-shadow:0 1px 10px #0009}
 #cta footer .lg2{font-size:.62rem!important}
 }
 @media(max-width:900px){#cta .ct{padding-bottom:0!important}#cta footer{flex:none}}
+
+html{overflow-x:hidden;max-width:100%}
+@media(max-width:900px){
+.curt{display:none!important}
+section,.screen{overflow-x:clip;max-width:100%}
+.mv .sw,.stage{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+}
+@media(max-width:900px){#num .strip{padding-left:12px!important;padding-right:76px!important;box-sizing:border-box;justify-content:flex-start!important}}
 </style></head><body>
 <div id="bar"></div>
 <div class="curt l on"></div><div class="curt r on"></div>
