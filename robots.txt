@@ -37,6 +37,47 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /demobat/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /demobat/
+
 User-agent: *
 Allow: /
 Disallow: /api/
