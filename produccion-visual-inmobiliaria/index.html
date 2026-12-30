@@ -92,17 +92,38 @@ body{overflow-x:hidden}
 #m .res b{font-size:38px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
 #m .res span{font-size:13px;line-height:1.4}
 
-#m #proyectos{gap:18px}
-#m .proj{padding:0 11vw}
-#m .proj article{width:78vw;text-align:center}
-#m .proj img{width:100%;height:clamp(200px,36svh,330px);object-fit:cover;border-radius:22px;margin-bottom:12px}
-#m .proj .k{margin-bottom:2px}
-#m .proj p:last-child,#m .team p{font-size:13px;opacity:.75}
+#m #proyectos{gap:14px}
+#m .pj{display:grid;gap:12px;justify-items:center}
+#m .pjt{display:flex;gap:6px;justify-content:center;width:100%}
+#m .pjt button{border:1px solid #17130f26;background:#fff;color:#17130f;border-radius:30px;font:500 12px Poppins,sans-serif;padding:9px 12px;white-space:nowrap;transition:background .25s,color .25s}
+#m .pjt button.on{background:#a9562b;border-color:#a9562b;color:#fff;font-weight:600}
+#m .stage{position:relative;width:100%;height:clamp(230px,39svh,440px);border-radius:24px;overflow:hidden;background:#2a1a10;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#m .slide,#m .slide img{position:absolute;inset:0;width:100%;height:100%}
+#m .slide{opacity:0;transition:opacity .4s}#m .slide.on{opacity:1}
+#m .slide img{object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .45s,transform 4s ease-out}
+#m .slide img.on{opacity:1;transform:scale(1.12)}
+#m .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,transparent 22%,transparent 58%,#000c);pointer-events:none}
+#m .bars{position:absolute;z-index:2;top:12px;left:14px;right:14px;display:flex;gap:5px}
+#m .bars i{flex:1;height:3px;border-radius:3px;background:#ffffff59;overflow:hidden}
+#m .bars i::after{content:"";display:block;height:100%;width:0;background:#fff}
+#m .bars i.done::after{width:100%}
+#m .bars i.on::after{animation:mfill 3.4s linear forwards}
+#m .stage.paused .bars i.on::after{animation-play-state:paused}
+#m .tap{position:absolute;z-index:3;top:0;bottom:0;border:0;background:transparent;width:50%;-webkit-tap-highlight-color:transparent}
+#m .prev{left:0}#m .next{right:0}
+#m .cap{position:absolute;z-index:2;left:0;right:0;bottom:14px;text-align:center;color:#fff;padding:0 16px;pointer-events:none}
+#m .cap p{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+#m .cap h3{font-size:18px}
+#m .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:30px}
+#m .tags span{font-size:12px;font-weight:500;background:#f3ece4;border-radius:30px;padding:5px 11px;white-space:nowrap;animation:mup .45s backwards}
+#m .hint{font-size:11.5px;opacity:.65}
+#m .line{border:1px solid #17130f40;min-height:44px;max-width:240px;font-weight:500;font-size:14px}
+#m .team p{font-size:13px;opacity:.75}
 #m .logos>p{text-align:center;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:10px}
-#m .mq{overflow:hidden;margin:0 -22px}
-#m .mq>div{display:inline-flex;gap:34px;align-items:center;padding-right:34px;animation:mmove2 40s linear infinite}
-#m .mq img{height:34px;width:auto;max-width:110px;object-fit:contain;flex:none;filter:brightness(0);opacity:.75}
-
+#m .mq{overflow-x:auto;margin:0 -22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#m .mq::-webkit-scrollbar{display:none}
+#m .mq>div{display:flex;width:max-content;gap:26px;align-items:center}
+#m .mq img{height:36px;width:92px;object-fit:contain;flex:none;filter:brightness(0);opacity:.75}
 #m .team{padding:0 16vw}
 #m .team article{width:68vw;text-align:center}
 #m .team img{width:100%;height:clamp(250px,46svh,400px);object-fit:cover;object-position:top;border-radius:22px;margin-bottom:12px}
@@ -133,6 +154,13 @@ body{overflow-x:hidden}
   #m .hero .btn{min-height:44px}#m .hero .gh{min-height:38px;margin-top:-4px}
   #m .rows{gap:7px}#m .rows li{padding:6px}
   #m .res li{padding:12px}
+  #m .s#proyectos{gap:8px;padding-top:26px;padding-bottom:20px}
+  #m #proyectos .h .k{margin-bottom:2px}
+  #m #proyectos h2{font-size:23px}
+  #m .pj{gap:7px}
+  #m .hint{display:none}
+  #m .stage{height:34svh}
+  #m .pjt button{padding:6px 10px;font-size:11px}
 }
 @media (prefers-reduced-motion:no-preference){
   #m .an{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -145,7 +173,8 @@ body{overflow-x:hidden}
 @keyframes mmove2{to{transform:translateX(-50%)}}
 @keyframes mshine{0%,55%{left:-40%}100%{left:130%}}
 @keyframes mup{from{opacity:0;transform:translateY(24px)}}
-</style></head><body>
+@keyframes mfill{to{width:100%}}
+</style></head><body><!--email_off-->
 <div id="m">
 <header class="top"><a href="#inicio"><img src="/assets/logos/steidhub-lockup-white.png" alt="Steid Hub" width="900" height="240"></a><a class="tb" href="#cotizar">Cotizar</a></header>
 <main>
@@ -207,11 +236,20 @@ body{overflow-x:hidden}
 
 <section class="s white" id="proyectos">
   <div class="h"><p class="k">Confían en nosotros</p><h2>Proyectos <span class="pill">documentados</span></h2></div>
-  <div class="car proj">
-    <article><img src="/produccion-visual-inmobiliaria/img/thegrand-comedor2.webp" alt="The Grand" loading="lazy"><p class="k">Lima</p><h3>The Grand, Pezet y Portillo</h3><p>Fotografía y videos para anuncios</p></article>
-    <article><img src="/produccion-visual-inmobiliaria/img/playa-carmen.webp" alt="Condominio Playa del Carmen" loading="lazy"><p class="k">Chincha</p><h3>Condominio Playa del Carmen</h3><p>Drone, foto, video y anuncios en Meta</p></article>
-    <article><img src="/produccion-visual-inmobiliaria/img/solycampo.webp" alt="Sol y Campo" loading="lazy"><p class="k">Pisco</p><h3>Sol y Campo</h3><p>Plan de marketing y ventas</p></article>
+  <div class="pj">
+    <div class="pjt" role="tablist"><button type="button" role="tab" class="on">The Grand</button><button type="button" role="tab">Playa del Carmen</button><button type="button" role="tab">Sol y Campo</button></div>
+    <div class="stage">
+      <div class="slide on" data-city="Lima" data-name="The Grand, Pezet y Portillo" data-tags="Fotografía|Interiores y exteriores|Videos para anuncios"><img src="/produccion-visual-inmobiliaria/img/thegrand-comedor2.webp" alt="The Grand, comedor con vista" loading="lazy"><img src="/produccion-visual-inmobiliaria/img/thegrand-comedor.webp" alt="The Grand, comedor principal" loading="lazy"><img src="/produccion-visual-inmobiliaria/img/thegrand-cocina.webp" alt="The Grand, cocina" loading="lazy"></div>
+      <div class="slide" data-city="Chincha" data-name="Condominio Playa del Carmen" data-tags="Drone|Fotografía y video|Anuncios en Meta"><img src="/produccion-visual-inmobiliaria/img/playa-carmen.webp" alt="Playa del Carmen desde el drone" loading="lazy"><img src="/produccion-visual-inmobiliaria/img/playa-1.webp" alt="Playa del Carmen, frente al mar" loading="lazy"><img src="/produccion-visual-inmobiliaria/img/playa-2.webp" alt="Playa del Carmen, casa de playa" loading="lazy"></div>
+      <div class="slide" data-city="Pisco" data-name="Sol y Campo" data-tags="Medios digitales|Plan de marketing|Plan de ventas"><img src="/produccion-visual-inmobiliaria/img/solycampo.webp" alt="Sol y Campo, pieza digital" loading="lazy"><img src="/produccion-visual-inmobiliaria/img/brochure-1.webp" alt="Sol y Campo, tarjetas de marca" loading="lazy"></div>
+      <div class="bars" aria-hidden="true"></div>
+      <button type="button" class="tap prev" aria-label="Foto anterior"></button><button type="button" class="tap next" aria-label="Foto siguiente"></button>
+      <div class="cap" aria-live="polite"><p></p><h3></h3></div>
+    </div>
+    <div class="tags"></div>
+    <p class="hint">Toca la foto para ver más</p>
   </div>
+  <a class="btn line" href="#cotizar">Quiero algo así</a>
   <div class="logos"><p>También han trabajado con nosotros</p><div class="mq"><div></div></div></div>
 </section>
 
@@ -230,8 +268,8 @@ body{overflow-x:hidden}
 <section class="s white" id="servicios">
   <div class="h"><p class="k">Servicios y precios</p><h2>Elige por dónde <span class="pill">empezar</span></h2></div>
   <ul class="price">
-    <li><a href="/contenido-inmobiliario"><b>Contenido inmobiliario</b><span>Desde S/ 250 + IGV</span></a></li>
-    <li><a href="/servicio-drone-inmobiliario"><b>Drone inmobiliario</b><span>Desde S/ 250 + IGV</span></a></li>
+    <li><a href="/contenido-inmobiliario"><b>Contenido inmobiliario</b><span>Desde S/ 350 + IGV</span></a></li>
+    <li><a href="/servicio-drone-inmobiliario"><b>Drone inmobiliario</b><span>Desde S/ 350 + IGV</span></a></li>
     <li><a href="/landing-para-inmobiliarias/"><b>Landing page</b><span>Desde S/ 700 + IGV</span></a></li>
     <li><a href="/meta-ads-inmobiliarias"><b>Meta y TikTok Ads</b><span>A cotizar</span></a></li>
     <li><a href="/google-ads"><b>Google Ads</b><span>A cotizar</span></a></li>
@@ -1312,7 +1350,7 @@ const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 /* 5 services strip, links to independent landings */
 const IC={cam:'<svg viewBox="0 0 24 24" fill="none" stroke="#C46B3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>',lp:'<svg viewBox="0 0 24 24" fill="none" stroke="#C46B3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M7 14h6"/></svg>',dr:'<svg viewBox="0 0 24 24" fill="none" stroke="#C46B3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M5 7v3a3 3 0 003 3h8a3 3 0 003-3V7M12 13v4"/></svg>'};
 const bi=k=>`<img src="${BR[k]}" alt="">`;
-const CD=[['Google Ads','para inmobiliarias','A cotizar',bi('google-ads'),'/google-ads'],['Meta y TikTok Ads','para inmobiliarias','A cotizar',bi('meta')+bi('tiktok'),'/meta-ads-inmobiliarias'],['Landing page','para inmobiliarias','Desde S/ 700 + IGV',IC.lp,'/landing-para-inmobiliarias/'],['Contenido','inmobiliario','Desde S/ 250 + IGV',IC.cam,'/contenido-inmobiliario'],['Drone','inmobiliario','Desde S/ 250 + IGV',IC.dr,'/servicio-drone-inmobiliario']];
+const CD=[['Google Ads','para inmobiliarias','A cotizar',bi('google-ads'),'/google-ads'],['Meta y TikTok Ads','para inmobiliarias','A cotizar',bi('meta')+bi('tiktok'),'/meta-ads-inmobiliarias'],['Landing page','para inmobiliarias','Desde S/ 700 + IGV',IC.lp,'/landing-para-inmobiliarias/'],['Contenido','inmobiliario','Desde S/ 350 + IGV',IC.cam,'/contenido-inmobiliario'],['Drone','inmobiliario','Desde S/ 350 + IGV',IC.dr,'/servicio-drone-inmobiliario']];
 const serv=$('#serv');
 CD.forEach(([t,t2,pr,ic,h],i)=>$('.sg').append(el(`<a class="sc" href="https://steidhub.com${h}" target="_blank" rel="noopener" style="transition-delay:${i*110}ms"><span class="ic">${ic}</span><h3>${t}<br>${t2}</h3><span class="price">${pr}</span><span class="go">Ver servicio</span></a>`)));
 new IntersectionObserver(([e])=>$('.sg').classList.toggle('in',e.isIntersecting),{threshold:.4}).observe(serv);
@@ -1428,8 +1466,43 @@ new MutationObserver(tags).observe($('.plist'),{subtree:true,attributes:true,att
   play();
 
   var logos=[["/produccion-visual-inmobiliaria/img/arvia-.webp", "Arvia"], ["/produccion-visual-inmobiliaria/img/bay-drive-sac.webp", "Bay Drive"], ["/produccion-visual-inmobiliaria/img/canoli-bienes-raices.webp", "Canoli Bienes Raíces"], ["/produccion-visual-inmobiliaria/img/century-21.webp", "Century 21"], ["/produccion-visual-inmobiliaria/img/clausen-house.webp", "Clausen House"], ["/produccion-visual-inmobiliaria/img/domicis.webp", "Domicis"], ["/produccion-visual-inmobiliaria/img/dream-house-pro.webp", "Dream House Pro"], ["/produccion-visual-inmobiliaria/img/grupo-santa-maria.webp", "Grupo Santa María"], ["/produccion-visual-inmobiliaria/img/hb-wordmark.webp", "Haut Bâtiment"], ["/produccion-visual-inmobiliaria/img/hzn-inmobiliaria.webp", "HZN Inmobiliaria"], ["/produccion-visual-inmobiliaria/img/its-time-peru.webp", "It's Time Perú"], ["/produccion-visual-inmobiliaria/img/karina-matheus.webp", "Karina Matheus"], ["/produccion-visual-inmobiliaria/img/kassa.webp", "Kassa"], ["/produccion-visual-inmobiliaria/img/marca.webp", "Marca"], ["/produccion-visual-inmobiliaria/img/meztai.webp", "Meztai"], ["/produccion-visual-inmobiliaria/img/mye.webp", "M&E"], ["/produccion-visual-inmobiliaria/img/paola-benites.webp", "Paola Benites"], ["/produccion-visual-inmobiliaria/img/pietro-estate.webp", "Pietro Estate"], ["/produccion-visual-inmobiliaria/img/ponte-di-pietro.webp", "Ponte di Pietro"], ["/produccion-visual-inmobiliaria/img/remax.webp", "RE/MAX"], ["/produccion-visual-inmobiliaria/img/riga-house.webp", "Riga House"], ["/produccion-visual-inmobiliaria/img/sc-inmobiliaria.webp", "SC Inmobiliaria"]];
-  var html=logos.map(function(l){return '<img src="'+l[0]+'" alt="'+l[1]+'" loading="lazy">'}).join('');
-  $('.mq>div').innerHTML=html+html;
+  var mq=$('.mq'),row=$('.mq>div');
+  var html=logos.map(function(l){return '<img src="'+l[0]+'" alt="'+l[1]+'" decoding="async">'}).join('');
+  row.innerHTML=html+html+html;
+  var x=0,hold=0,on=false,last=0,set=function(){return row.scrollWidth/3+26/3};
+  function loop(t){
+    if(!on)return;
+    var w=set(),dt=Math.min(50,t-(last||t));last=t;
+    if(Date.now()>hold&&!still){x+=dt*.03}else x=mq.scrollLeft;
+    if(x>=w*2)x-=w;else if(x<w*.5)x+=w;
+    mq.scrollLeft=x;requestAnimationFrame(loop);
+  }
+  function start(){if(on)return;on=true;last=0;if(!x){x=set();mq.scrollLeft=x}requestAnimationFrame(loop)}
+  ['touchstart','touchmove','touchend','wheel','pointerdown'].forEach(function(e){mq.addEventListener(e,function(){hold=Date.now()+2500},{passive:true})});
+  x=set();mq.scrollLeft=x;
+  if(io)new IntersectionObserver(function(es){if(es[0].isIntersecting)start();else on=false},{rootMargin:'300px 0px'}).observe(mq);else start();
+
+  var stage=$('.stage'),slides=$$('.slide'),tabs=$$('.pjt button'),bars=$('.bars'),pi=0,fi=0,timer,vis=false,sx=0,swiped=false;
+  function show(p,f){
+    pi=(p+slides.length)%slides.length;var sl=slides[pi],ims=sl.querySelectorAll('img');fi=f;
+    slides.forEach(function(e,k){e.classList.toggle('on',k===pi)});
+    tabs.forEach(function(e,k){e.classList.toggle('on',k===pi);e.setAttribute('aria-selected',k===pi)});
+    [].forEach.call(ims,function(e,k){e.loading='eager';e.classList.toggle('on',k===fi)});
+    bars.innerHTML='';[].forEach.call(ims,function(e,k){var b=document.createElement('i');if(k<fi)b.className='done';if(k===fi&&!still)b.className='on';if(k===fi&&still)b.className='done';bars.appendChild(b)});
+    var c=$('.cap p'),n=$('.cap h3');c.textContent=sl.dataset.city;n.textContent=sl.dataset.name;
+    if($('.tags').dataset.p!=pi){$('.tags').dataset.p=pi;$('.tags').innerHTML=sl.dataset.tags.split('|').map(function(t,k){return '<span style="animation-delay:'+k*90+'ms">'+t+'</span>'}).join('')}
+    clearTimeout(timer);if(vis&&!still)timer=setTimeout(function(){step(1)},3400);
+  }
+  function step(d){
+    var n=slides[pi].querySelectorAll('img').length,f=fi+d;
+    if(f>=n)show(pi+1,0);else if(f<0)show(pi-1,slides[(pi+2)%3].querySelectorAll('img').length-1);else show(pi,f);
+  }
+  tabs.forEach(function(t,k){t.onclick=function(){show(k,0)}});
+  $('.prev').onclick=function(){if(!swiped)step(-1)};$('.next').onclick=function(){if(!swiped)step(1)};
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;swiped=false},{passive:true});
+  stage.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>45){swiped=true;show(pi+(d<0?1:-1),0)}},{passive:true});
+  show(0,0);
+  if(io)new IntersectionObserver(function(es){vis=es[0].isIntersecting;show(pi,fi)},{threshold:.4}).observe(stage);
 
   var q1=$('.q1'),q2=$('.q2'),wa=$('.form .wa');
   function upd(){var a=q1.value,b=q2.value,txt='Hola Steid Hub, '+(a?'necesito '+a.toLowerCase():'quiero conversar sobre mi proyecto')+(b?'. Etapa: '+b.toLowerCase():'')+'.';wa.href='https://wa.me/51983595390?text='+encodeURIComponent(txt)}
@@ -1444,7 +1517,7 @@ new MutationObserver(tags).observe($('.plist'),{subtree:true,attributes:true,att
   var fwa=$('.fwa'),hide=new Set();
   var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.2)hide.add(e.target);else hide.delete(e.target)});
     fwa.classList.toggle('show',!hide.size)},{threshold:[0,.2,.4]});
-  [$('#inicio'),$('#cotizar'),$('footer'),$('#produccion .btn'),$('#resultados .btn'),$('#servicios .price'),$('#equipo .team'),$('#proyectos .logos')].forEach(function(n){wo.observe(n)});
+  [$('#inicio'),$('#cotizar'),$('footer'),$('#produccion .btn'),$('#resultados .btn'),$('#servicios .price'),$('#equipo .team'),$('#proyectos .pj'),$('#proyectos .logos')].forEach(function(n){wo.observe(n)});
 
   if(still)return;
   var items=$$('.s:not(.hero) .h, .rows li, .steps li, .res li, .price li, .form');
@@ -1456,4 +1529,4 @@ new MutationObserver(tags).observe($('.plist'),{subtree:true,attributes:true,att
     (function step(now){var k=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)})(t0)})},{threshold:.6});
   $$('[data-n]').forEach(function(n){co.observe(n)});
 })();
-}})();</script></body></html>
+}})();</script><!--/email_off--></body></html>

@@ -8,7 +8,7 @@
   function disc(q){return q>=4?.2:q===3?.15:q===2?.1:0}
   function price(){
     var hv=state.drone||state.cam,ph=state.int||state.ext,v=0,f=0,e=0;
-    if(state.cam)v=350;else if(state.drone)v=250;
+    if(state.cam)v=350;else if(state.drone)v=350;
     if(ph)f=hv?100:(state.int&&state.ext?500:300);
     if(state.edit&&(hv||!ph))e=hv?100:150;
     return v+f+e;

@@ -103,10 +103,10 @@
   });
   /* cotizador drone */
   var dq=document.getElementById('dq');if(!dq)return;
-  var opts=[].slice.call(dq.querySelectorAll('.dq__opts button')),ed=document.getElementById('dqEdit'),ul=document.getElementById('dqLines'),tot=document.getElementById('dqTot'),igv=document.getElementById('dqIgv'),wa=document.getElementById('dqWa'),mins=30,price=250,edit=false;
+  var opts=[].slice.call(dq.querySelectorAll('.dq__opts button')),ed=document.getElementById('dqEdit'),ul=document.getElementById('dqLines'),tot=document.getElementById('dqTot'),igv=document.getElementById('dqIgv'),wa=document.getElementById('dqWa'),mins=30,price=350,edit=false;
   function fmt(n){return 'S/ '+n.toLocaleString('es-PE',{maximumFractionDigits:2})}
   function render(){
-    var t=250+(mins-30)/30*100+(edit?150:0);
+    var t=350+(mins-30)/30*100+(edit?150:0);
     var vt=(mins===30?'30 min':mins===60?'1 hora':'1 h 30 min');
     var inc=['Drone DJI Air 3S Fly More Combo','Piloto certificado DGAC','Vuelo de '+vt];
     if(edit)inc.push('Edición con IA + tracking en After Effects');
