@@ -1,6 +1,7 @@
 /* Capa de títulos independiente: no modifica el movimiento ni el zoom del carrusel. */
 (() => {
   document.querySelectorAll('[data-showcase]').forEach((root) => {
+    if (matchMedia('(max-width:767px)').matches) return; // en celular el título va dentro de cada foto
     const images = [...root.querySelectorAll('.showcase__track img')];
     const titles = new Map(images.map((img) => [img.src, img.dataset.caption]));
     const labels = images.map((img) => {

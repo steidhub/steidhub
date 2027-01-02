@@ -369,6 +369,8 @@
   document.querySelectorAll('[data-showcase]').forEach((sc) => {
     const track = sc.querySelector('.showcase__track');
     if (!track) return;
+    // En celular manda el scroll nativo: sin copias ni animación por fotograma.
+    if (matchMedia('(max-width:767px)').matches) { mobileShowcase(sc, track); return; }
 
     const photos = [...track.children].map((img) => ({ src: img.getAttribute('src'), alt: img.alt }));
     const n = track.children.length;                 // imágenes originales
@@ -853,3 +855,80 @@
     }
   });
 })();
+
+// Galería en celular: deslizamiento nativo con anclaje, flechas, puntos y avance suave.
+function mobileShowcase(sc, track) {
+  sc.classList.add('is-native');
+  const slides = [...track.children].map((img) => {
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.textContent = img.dataset.caption || '';
+    img.replaceWith(figure);
+    figure.append(img, caption);
+    return figure;
+  });
+  const n = slides.length;
+  const ctrl = sc.parentElement.querySelector('[data-sc-dots]');
+  const pauseBtn = sc.parentElement.querySelector('[data-sc-pause]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const leftOf = (i) => slides[i].offsetLeft - (track.clientWidth - slides[i].offsetWidth) / 2;
+  let current = 0, visible = false, paused = false, touchedAt = 0, queued = false;
+
+  const dots = ctrl ? slides.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel__dot';
+    b.setAttribute('aria-label', `Ir a la imagen ${i + 1} de ${n}`);
+    b.addEventListener('click', () => { touchedAt = Date.now(); go(i); });
+    ctrl.appendChild(b);
+    return b;
+  }) : [];
+
+  const mark = () => {
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+    // solo se adelanta la carga de las vecinas
+    [current - 1, current, current + 1, current + 2].forEach((i) => {
+      slides[(i + n) % n].firstChild.loading = 'eager';
+    });
+  };
+  const go = (i) => {
+    const next = (i + n) % n;
+    // del final al inicio se salta sin recorrer las 24 fotos
+    const smooth = !calm && Math.abs(next - current) <= 2;
+    track.scrollTo({ left: leftOf(next), behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  track.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const step = n > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+      const i = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step)));
+      if (i !== current) { current = i; mark(); }
+    });
+  }, { passive: true });
+
+  ['touchstart', 'touchend', 'pointerdown'].forEach((type) =>
+    track.addEventListener(type, () => { touchedAt = Date.now(); }, { passive: true }));
+  [['[data-sc-prev]', -1], ['[data-sc-next]', 1]].forEach(([sel, dir]) => {
+    const b = sc.querySelector(sel);
+    if (b) b.addEventListener('click', () => { touchedAt = Date.now(); go(current + dir); b.blur(); });
+  });
+  if (pauseBtn) {
+    if (calm) pauseBtn.hidden = true;
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 }).observe(sc);
+  }
+  if (!calm) setInterval(() => {
+    if (visible && !paused && !document.hidden && Date.now() - touchedAt > 6000) go(current + 1);
+  }, 3500);
+  mark();
+}
+
