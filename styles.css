@@ -1376,3 +1376,19 @@ body.home #equipo{padding-top:clamp(64px,7vw,96px)}
 .results__foot{max-width:min(100%,960px)}
 .results__foot-note{display:block;margin-top:6px;font-size:.88em;color:#9E9A94}
 @media(max-width:767px){.results__foot{max-width:none}}
+
+/* Videos que venden: 5 piezas */
+@media(min-width:1100px){
+  .video-sales__grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);max-width:min(1400px,calc((100vh - 335px)*2.8125 + 104px));padding-inline:8px}
+  .video-sales__grid .video-phone{border-radius:32px}
+  .video-sales__grid .video-phone__screen{inset:10px 6px;border-radius:24px}
+  .video-sales__grid .video-phone__play{width:54px;height:54px}
+  .video-sales__grid .video-phone__play svg{width:24px;height:24px}
+}
+@media(min-width:768px) and (max-width:1099px){
+  .video-sales__grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(31%,calc((100vh - 340px)*.5625));max-width:none;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:thin}
+  .video-sales__grid>.video-phone{scroll-snap-align:start;min-width:0}
+}
+[data-sc-dots]{flex:1 1 0;flex-wrap:nowrap;min-width:0;max-width:420px}
+[data-sc-dots] .carousel__dot{width:auto;flex:1;min-width:0}
+@media(max-width:767px){.video-sales .video-sales__grid{grid-auto-columns:min(82%,280px,calc((100svh - 280px)*.5625))}}
